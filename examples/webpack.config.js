@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Unlicense
+
 // import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Unlicense
 
+import { headerConfigs } from "./header.mjs";
 import { jsConfigs } from "./js.mjs";
 import { perfectionistConfigs } from "./perfectionist.mjs";
 import { reactConfigs } from "./react.mjs";
@@ -11,6 +12,7 @@ export default [
     ...jsConfigs,
     ...tseslintConfigs,
     ...reactConfigs,
+    ...headerConfigs,
     ...perfectionistConfigs,
     ...stylisticConfigs,
     ...ymlConfigs,
