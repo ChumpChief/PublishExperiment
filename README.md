@@ -1,3 +1,5 @@
+![CI status badge](https://github.com/ChumpChief/PublishExperiment/actions/workflows/ci.yml/badge.svg)
+
 # Project Template
 
 This repo is meant to be used as a template for typescript monorepo projects.  It contains placeholder packages to demonstrate usage.
@@ -6,9 +8,10 @@ This repo is meant to be used as a template for typescript monorepo projects.  I
 
 This repo has the following prerequisites:
 
-* The latest LTS version of Node (currently 20) is installed.
+* The latest LTS version of Node (currently 26) is installed.
     * If you are using nvm, you can run `nvm install` or `nvm use` to install or use the correct version, respectively.
-* The latest version of `pnpm` (currently 9) is globally installed.
+* The latest version of `pnpm` (currently 12) is globally installed.
+    * Corepack is also currently an option, but note it is [planned to be removed from the default Node installation](https://github.com/nodejs/TSC/pull/1697#issuecomment-2737093616).
 
 Run `pnpm i` from the project root to install dependencies.
 
@@ -37,9 +40,9 @@ After establishing a new repository using this template, take the following addi
 * Ensure ChumpChief Release Bot is installed, and add these variables/secrets:
     * `vars.CHUMPCHIEF_RELEASE_BOT_APP_ID`
     * `secrets.CHUMPCHIEF_RELEASE_BOT_APP_PRIVATE_KEY`
-    * TODO: NPM publishing secrets
+    * `secrets.NPM_AUTH_TOKEN`
 
-## Structure
+## Repo structure
 
 The repo is divided into three high-level directories:  `build`, `packages`, and `examples`.
 
@@ -60,7 +63,7 @@ The `examples` directory contains a single package with all examples.  When runn
 This repo provides Github Actions for:
 * **CI** - Runs all checks against the repo on push and PRs, and is appropriate to use as a blocking status check.
 * **Create Github Release** - For a given branch: consumes changesets, bumps versions, produces changelogs, creates a git tag, and creates a Github release.
-* **Publish to NPM (IN PROGRESS)** - For a given release tag: publishes to NPM and updates the Github release with links to the published packages.
+* **Publish to NPM** - For a given release tag: publishes to NPM and updates the Github release with links to the published packages.
 
 ## Verdaccio
 
@@ -125,11 +128,9 @@ This repo is opinionated about its technology choices.  Specifically:
 * `changesets` for change tracking
 * `react` for DOM rendering
 * ESM modules
-* Node16 module resolution
+* NodeNext module resolution
 * Strict configurations for typescript, linting, and formatting
 * Recent major version requirements for dependencies
 * Trunk-based development (optionally with release branches)
 * Synchronized version numbers across packages
 * MacOS/Linux development environment
-
-![CI status badge](https://github.com/ChumpChief/ProjectTemplate/actions/workflows/ci.yml/badge.svg)

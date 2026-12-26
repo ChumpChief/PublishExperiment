@@ -1,5 +1,5 @@
 .DS_Store
-.eslintrc.cjs
+eslint.config.mjs
 tsconfig.json
 src/
 built/**/test/
