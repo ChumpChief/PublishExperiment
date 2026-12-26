@@ -1,19 +1,17 @@
 // SPDX-License-Identifier: Unlicense
 
-// import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import HtmlWebpackPlugin from "html-webpack-plugin";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-// const require = createRequire(import.meta.url);
 
 export default {
     devtool: "source-map",
     entry: {
         "index": {
-            import: "./src/index.tsx",
+            import: "./src/index.ts",
         },
         "package1-example": {
             filename: "package1-example/[name].bundle.js",
@@ -26,15 +24,23 @@ export default {
     },
     mode: "development",
     module: {
-        rules: [{
-            test: /\.tsx?$/,
-            use: [{
-                loader: "ts-loader",
-                options: {
-                    projectReferences: true,
-                },
-            }],
-        }],
+        rules: [
+            {
+                test: /\.tsx?$/,
+                use: [
+                    {
+                        loader: "ts-loader",
+                        options: {
+                            // Declarations belong to the tsc build (built/), not the bundle (webpacked/)
+                            compilerOptions: {
+                                declaration: false,
+                                declarationMap: false,
+                            },
+                        },
+                    },
+                ],
+            },
+        ],
     },
     output: {
         filename: "[name].bundle.js",
@@ -46,25 +52,25 @@ export default {
     plugins: [
         new HtmlWebpackPlugin({
             chunks: ["index"],
-            template: "./src/index.html",
+            title: "Examples",
         }),
         new HtmlWebpackPlugin({
             chunks: ["package1-example"],
             filename: "package1-example/index.html",
-            template: "./src/package1-example/index.html",
+            title: "package1",
         }),
         new HtmlWebpackPlugin({
             chunks: ["package2-example"],
             filename: "package2-example/index.html",
-            template: "./src/package2-example/index.html",
+            title: "package2",
         }),
     ],
     resolve: {
         extensions: [".ts", ".tsx", ".js"],
         extensionAlias: {
             ".js": [".ts", ".tsx", ".js"],
-            ".mjs": [".mts", ".mtsx", ".mjs"],
+            ".mjs": [".mts", ".mjs"],
         },
-        // fallback: { "events": require.resolve("events/") }
+        // fallback: { "events": import.meta.resolve("events/") }
     },
 };
