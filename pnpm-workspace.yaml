@@ -1,4 +1,13 @@
+# SPDX-License-Identifier: Unlicense
+
 packages:
-    - "build/**/*"
-    - "packages/**/*"
-    - "examples"
+  - build/**/*
+  - packages/**/*
+  - examples
+
+allowBuilds:
+  "@parcel/watcher": true
+  nx: true
+  unrs-resolver: true
+
+hoist: false
