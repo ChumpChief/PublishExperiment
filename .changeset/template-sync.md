@@ -3,6 +3,6 @@
 "@chumpchief/package2": minor
 ---
 
-Sync with upstream ProjectTemplate improvements: TypeScript 7, ESLint 10 flat
-config with SPDX license headers, package exports field, updated test file
-names, and refreshed CI workflows.
+Package entry points now use the package.json `exports` field (replacing
+`main`/`types`), aligning with the upstream project template's packaging
+conventions.
