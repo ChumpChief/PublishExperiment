@@ -1,5 +1,15 @@
 # @chumpchief/package1
 
+## 0.2.0
+
+### Minor Changes
+
+- b2b582c: Published packages now include source files and sourcemaps (with inline
+  sources enabled); test directories remain excluded.
+- 4b79cf3: Package entry points now use the package.json `exports` field (replacing
+  `main`/`types`), aligning with the upstream project template's packaging
+  conventions.
+
 ## 0.1.2
 
 ### Patch Changes
