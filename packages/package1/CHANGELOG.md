@@ -1,5 +1,11 @@
 # @chumpchief/package1
 
+## 0.2.1
+
+### Patch Changes
+
+- 793aa61: Switch npm publishing from granular auth tokens to OIDC trusted publishing
+
 ## 0.2.0
 
 ### Minor Changes
