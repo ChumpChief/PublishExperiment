@@ -32,8 +32,10 @@ After establishing a new repository using this template, take the following addi
 * Set up a branch protection ruleset for `main` and `release/*`.  In addition to the default protections, add:
     * Require linear history
     * Require a pull request before merging
+        * Disallow merge and rebase merge methods
     * Require status checks to pass: CI Validation
 * Disallow merge commits and rebase merging
+    * Set the default commit message to pull request title
 * Allow auto-merge
 * Automatically delete head branches
 * Ensure ChumpChief Release Bot is installed, and add these variables/secrets:
@@ -136,3 +138,7 @@ This repo is opinionated about its technology choices.  Specifically:
 * Trunk-based development (optionally with release branches)
 * Synchronized version numbers across packages
 * MacOS/Linux development environment
+
+## License
+
+Packages are licensed under the Unlicense unless otherwise noted in their respective directories.
